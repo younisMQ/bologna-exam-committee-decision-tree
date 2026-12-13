@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مساعد قرارات اللجنة الامتحانية — مسار بولونيا</title>
+<meta name="claude:search" content="أداة تفاعلية تشبه شجرة قرار أو نظام خبير تسأل أسئلة قصيرة وتعطي قرار اللجنة الامتحانية مع مرجع الفقرة من دليل مسار بولونيا V13 في الجامعات العراقية. تغطي التسجيل والدوام والغياب والمحاولات والدرجات والغش والتأجيل والترقين والتخرج، وفيها حاسبة معدل الفصل GPA ومعدل التخرج CGPA.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#f3f6f8;--cd:#fff;--tx:#10222e;--mu:#5b6b77;--ln:#d9e2e8;--ac:#0b6577;--onac:#fff;--ach:#e3f1f4;--ok:#17703f;--okb:#e2f4ea;--wn:#8a5300;--wnb:#fff1d6;--fl:#b3261e;--flb:#fde7e4;--am:#4c3fae;--amb:#ebe8fb;--in:#175a8c;--inb:#e1eef9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a21;--cd:#15262f;--tx:#e6eff3;--mu:#97aab4;--ln:#2a4150;--ac:#55c0d4;--onac:#04202a;--ach:#18323b;--ok:#6fd49b;--okb:#153827;--wn:#f0b455;--wnb:#3a2c10;--fl:#f19a93;--flb:#3d1c19;--am:#b9b0ff;--amb:#26214d;--in:#8cc4f2;--inb:#16304a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a21;--cd:#15262f;--tx:#e6eff3;--mu:#97aab4;--ln:#2a4150;--ac:#55c0d4;--onac:#04202a;--ach:#18323b;--ok:#6fd49b;--okb:#153827;--wn:#f0b455;--wnb:#3a2c10;--fl:#f19a93;--flb:#3d1c19;--am:#b9b0ff;--amb:#26214d;--in:#8cc4f2;--inb:#16304a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:linear-gradient(135deg,#0a3a52,#0b7280);color:#fff;padding:26px 16px 54px}
+.w{max-width:760px;margin:0 auto}
+header h1{font-size:1.55rem;margin:6px 0 4px;font-weight:800}
+header p{margin:0;opacity:.88;font-size:.95rem}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border-radius:20px;padding:1px 12px;font-size:.8rem}
+main{max-width:760px;margin:-34px auto 0;padding:0 16px 40px}
+.card,.res{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:20px;box-shadow:0 6px 22px rgba(10,40,60,.08)}
+.card h2{font-size:1.15rem;margin:0 0 6px}
+.hint{color:var(--mu);font-size:.88rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-top:14px}
+.tile{display:flex;align-items:center;gap:10px;text-align:right;font:inherit;font-weight:500;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;cursor:pointer}
+.tile i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--ach);color:var(--ac);display:grid;place-items:center;font:800 .85rem Tajawal,sans-serif}
+.tile:hover,.tile:focus-visible,.opt:hover,.opt:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:var(--tx);background:transparent;border:1px solid var(--ln);border-radius:11px;padding:11px 14px;margin:0 0 8px;cursor:pointer}
+.opt.sm{width:auto;margin:0;padding:7px 16px}
+.row{display:flex;gap:8px}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;min-width:0}
+input{flex:1}
+input:focus-visible,select:focus-visible{outline:2px solid var(--ac)}
+.go{font:inherit;font-weight:700;color:var(--onac);background:var(--ac);border:0;border-radius:10px;padding:8px 22px;cursor:pointer}
+.err{color:var(--fl);font-size:.9rem;min-height:1.4em;margin:6px 0 0}
+.nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tr{list-style:none;margin:16px 0 14px;padding:0}
+.tr li{display:flex;gap:10px;align-items:baseline;padding:5px 12px;margin-bottom:5px;background:var(--cd);border:1px solid var(--ln);border-radius:10px;cursor:pointer;font-size:.88rem}
+.tr small{color:var(--mu)}
+.tr b{margin-inline-start:auto}
+.tr li:hover b{text-decoration:underline}
+.res{border-inline-start:6px solid;display:flex;gap:14px}
+.ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.res .b{font-weight:800;margin:0 0 4px}
+.res p{margin:0 0 8px}
+.res .t{color:var(--tx);font-size:1.05rem}
+.ok{border-color:var(--ok)}.ok .ic{background:var(--ok)}.ok .b{color:var(--ok)}
+.wn{border-color:var(--wn)}.wn .ic{background:var(--wn)}.wn .b{color:var(--wn)}
+.fl{border-color:var(--fl)}.fl .ic{background:var(--fl)}.fl .b{color:var(--fl)}
+.am{border-color:var(--am)}.am .ic{background:var(--am)}.am .b{color:var(--am)}
+.in{border-color:var(--in)}.in .ic{background:var(--in)}.in .b{color:var(--in)}
+.ok .ic,.wn .ic,.fl .ic,.am .ic,.in .ic{color:var(--cd)}
+.ref{display:inline-block;font-size:.82rem;border:1px solid var(--ln);background:var(--bg);border-radius:7px;padding:0 9px;margin:0 0 4px 6px}
+.note{font-size:.9rem;color:var(--mu);border-top:1px dashed var(--ln);padding-top:8px;margin-top:8px}
+.am .note{color:var(--am)}
+.cr{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.cr input{width:100%}
+.cr button{flex:none;border:0;background:var(--flb);color:var(--fl);border-radius:8px;width:34px;height:38px;cursor:pointer;font:inherit}
+.f2{display:grid;gap:10px;margin-bottom:12px}
+.f2 label{font-size:.9rem;color:var(--mu);display:grid;gap:4px}
+.big{font-size:2rem;font-weight:800;color:var(--ok);margin:0}
+.ft{color:var(--mu);font-size:.82rem;margin-top:24px}
+@media(max-width:480px){.row{flex-wrap:wrap}.go{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="tag">دليل اعتماد مسار بولونيا · النسخة 13</span><h1>مساعد قرارات اللجنة الامتحانية</h1><p>أجب عن الأسئلة بالترتيب لتصل إلى القرار مع مرجعه، أو استعمل حاسبة المعدل.</p></div></header>
+<main>
+<ol class="tr" id="tr"></ol>
+<div id="cur"></div>
+<p class="ft">أداة دعم قرار وليست بديلاً عن اللجنة. المرجع [4.2.1] يعني الفصل 4، البند 2، الفقرة 1 (الفصل الخامس: فقراته مرقمة مباشرة مثل [5.9]). الحالات المعلّمة «يحتاج قراراً من اللجنة» فيها غموض في نص الدليل نفسه، ولا تُحسم بالبرمجة.</p>
+</main>
+<script>
+const L=(k,x,f,n)=>({L:1,k,x,f,n});
+const OK='ok',WN='wn',FL='fl',AM='am',IN='in';
+const G=S=>{const T0=S.tot!==undefined,t=T0?S.tot:Math.round((S.form+S.mid+S.fin)*100)/100,r=Math.floor(t+.5),s=T0?`المجموع ${t}. بعد الجبر: ${r}. `:`التكويني ${S.form} + نصف الفصل ${S.mid} + النهائي ${S.fin} = ${t}. بعد الجبر: ${r}. `;
+if(r>=90)return L(OK,s+'امتياز (A)، ناجح.','4.3.1، 4.3.2');
+if(r>=80)return L(OK,s+'جيد جداً (B)، ناجح.','4.3.1، 4.3.2');
+if(r>=70)return L(OK,s+'جيد (C)، ناجح.','4.3.1، 4.3.2');
+if(r>=60)return L(OK,s+'متوسط (D)، ناجح.','4.3.1، 4.3.2');
+if(r>=50)return L(OK,s+'مقبول (E)، ناجح.','4.3.1، 4.3.2');
+if(r>=45)return L(WN,s+`FX قيد المعالجة: يعالجها أستاذ المادة حصراً بتكليف الطالب بعمل إضافي خلال أسبوع من التبليغ (يلزمه ${50-r} درجات)، فتصبح 50 «مقبول بقرار» عند الإنجاز، وإلا يبقى راسباً.`,'4.1.6، 4.3.2','غموض في الدليل نفسه: سقف المعالجة 5 درجات «لجميع المقررات» ولا يوضح هل هو لكل مادة أم للمجموع، والملحقان يذكران أن الجامعة لا تتغاضى عن «الرسوب القريب» وهذا يعارض 4.1.6. والمعالجة بيد أستاذ المادة حصراً دون تدخل اللجنة أو الكلية أو القسم، فيُرفع التوضيح للجهة المشرفة على الدليل.');
+return L(FL,s+'راسب (F). يحق له محاولات في فصول لاحقة ويحتفظ بدرجتي التكويني ونصف الفصل.','4.3.2، 4.2.9')};
+const frm=nx=>(v)=>v<14?'d3':nx;
+const T=(l,x,f,n)=>L(FL,x,f,n);
+const N={
+root:{g:1,q:'ما موضوع الحالة؟',o:[['التسجيل على البرنامج','reg'],['التسجيل على المواد والانسحاب','mod'],['الدوام والغياب','abs'],['أهلية الامتحان النهائي','el'],['المحاولات الامتحانية','att'],['درجة المادة والتقدير','grm'],['الغش','ch'],['التأجيل','def'],['ترقين القيد والعودة','ter'],['المعدل GPA وCGPA والتخرج','gp'],['النظم السابقة والانتقال ولجنة القسم','tr']]},
+reg:{q:'متى سجّل الطالب المقبول حديثاً على البرنامج؟',o:[['خلال 10 أيام عمل من إعلان القبول','r1'],['بعد المدة وخلال شهر منها','r2'],['بعد أكثر من شهر منها','r3'],['لم يسجل خلال مدة التسجيل','r4']]},
+r1:L(OK,'تسجيل اعتيادي.','3.1.2'),
+r2:L(WN,'يُعدّ مؤجلاً للفصلين الدراسيين.','3.1.3'),
+r3:L(FL,'يُعدّ راسباً في الفصلين الدراسيين.','3.1.4','يذكر النص عبارة «ولغاية 21/5» دون توضيح أثرها.'),
+r4:L(AM,'يُعدّ راسباً بالغياب للفصل الدراسي.','3.2.6','يحتاج قراراً من اللجنة: تداخل مع 3.1.3 و3.1.4، فالدليل لا يميّز بين «عدم التسجيل خلال المدة» والتسجيل المتأخر.'),
+mod:{q:'ما الحالة المتعلقة بالمواد؟',o:[['طالب جديد في المستوى الأول','m1'],['طالب مستمر يسجل على المواد','m2'],['التسجيل على مادة مكملة','m3'],['طلب الانسحاب من مادة','m4'],['عدم التسجيل على المواد لعدة فصول','m5']]},
+m1:L(OK,'يُعدّ مسجلاً تلقائياً على جميع مواد الفصل الأول المقرّة من القسم العلمي.','3.2.1','بشرط إكماله التسجيل على البرنامج ضمن مدة 10 أيام العمل.'),
+m2:{q:'كم وحدة ECTS يريد التسجيل عليها في الفصل؟',u:'وحدة',m:60,k:'u',f:v=>v>30?'m2n':'m2y'},
+m2y:L(OK,'مسموح، بشرط التسجيل قبل بدء الفصل بمدة لا تتجاوز 7 أيام، وأن يشمل المواد المطالب بها من فصول سابقة.','3.2.2','الحد 60 وحدة للسنة، والوحدة 25 ساعة عبء (750 ساعة للفصل) [2.2.2]. المفضّل خمس أو ست مواد في الفصل [5.2].'),
+m2n:L(FL,'غير مسموح: الحد الأقصى 30 وحدة للفصل الدراسي.','3.2.2، 2.2.2'),
+m3:{q:'هل نجح الطالب في المادة الممهدة؟',o:[['نعم','m3y'],['لا','m3b']]},
+m3b:{q:'هل أكمل في فصل سابق كل متطلباتها: الحضور والتقييم التكويني والمشاركة في النهائي (دون شرط النجاح)؟',o:[['نعم','m3a'],['لا','m3n']]},
+m3y:L(OK,'مسموح بالتسجيل على المادة المكملة.','3.2.5'),
+m3a:L(AM,'مسموح بالتسجيل على المادة المكملة (بحسب المقصود من التعريفين 1.6 و1.7).','3.2.5','يحتاج قراراً من اللجنة: الصياغة الحرفية للفقرة توحي بمنع من «أكمل» متطلبات الممهدة، والمقصود أن الإكمال يكفي.'),
+m3n:L(FL,'غير مسموح بالتسجيل على المادة المكملة.','3.2.5'),
+m4:{q:'من كم مادة يريد الانسحاب؟',o:[['مادة واحدة','m4b'],['أكثر من مادة','m4n']]},
+m4b:{q:'هل الطلب خلال أسبوعين من بدء الفصل وبموافقة القسم العلمي أو المرشد؟',o:[['نعم','m4y'],['لا','m4n']]},
+m4y:L(OK,'مسموح بالانسحاب.','3.2.4'),
+m4n:L(FL,'مرفوض: الانسحاب لمادة واحدة فقط، وبموافقة القسم أو المرشد، وخلال أسبوعين من بدء الفصل.','3.2.4'),
+m5:{q:'كم فصلاً متتالياً لم يسجل فيه على أي مادة؟',o:[['أقل من 4 فصول','m5a'],['4 فصول فأكثر بلا عذر مشروع','m5b'],['4 فصول فأكثر وله عذر مشروع','m5c']]},
+m5a:L(OK,'لا ترقين بهذه الفقرة.','3.2.7'),
+m5b:L(FL,'تنتهي علاقته بالدراسة ويُرقن قيده.','3.2.7'),
+m5c:L(AM,'الدليل ينص على الترقين عند غياب العذر المشروع، ولا نص صريح لحالة وجوده.','3.2.7','يحتاج قراراً من اللجنة: قد تُعالج الحالة كتأجيل [4.4] إن توفرت شروطه.'),
+abs:{q:'ما نسبة غياب الطالب في المادة؟ (ساعات الغياب ÷ الساعات المقررة)',u:'%',m:100,k:'abs',f:v=>v<7?'a1':v<14?'a2':v===14?'a3':'a4'},
+a1:L(OK,'لا إجراء، الدوام سليم.','4.2.1'),
+a2:L(WN,'تنبيه تحريري وإلكتروني للطالب (بلغ 7%، ما يعادل ساعات أسبوع دراسي).','4.2.1'),
+a3:L(WN,'إنذار نهائي (بلغ 14%، ما يعادل أسبوعين) إذا كان الغياب بدون عذر رسمي.','4.2.1'),
+a4:{q:'تجاوز الغياب 14%. هل قدّم عذراً مشروعاً ورفع مجلس الكلية أو المعهد النسبة المسموحة إلى 21%؟',o:[['نعم','a5'],['لا','a7']]},
+a5:{a:S=>S.abs>21?'a7':'a6'},
+a6:L(WN,'يبقى مؤهلاً بالدوام بعد رفع النسبة المسموحة إلى 21% (ثلاثة أسابيع).','4.2.2'),
+a7:L(FL,'راسب بالغياب في المادة، ويعيدها دواماً وامتحاناً. يُسمح له بإكمال السنة وأداء امتحانات بقية المواد.','4.2.3، 4.2.4','الدليل لا يذكر رقماً صريحاً للرسوب، والمفهوم من الفقرتين 1 و2: أكثر من 14% بلا عذر، وأكثر من 21% مع العذر.'),
+el:{q:'هل استوفى الطالب نصاب الدوام في المادة؟',o:[['نعم','el1'],['لا','a7']]},
+el1:{q:'ما درجة التقييم التكويني للطالب؟',u:'من 40',m:40,k:'form',h:'شرط الدخول للنهائي: لا يقل عن 35% من التكويني، أي 14 من 40 (تفسير مرجّح).',f:frm('el2')},
+el2:{q:'ما وضع الطالب في الامتحان النهائي؟',o:[['لم يسجل بعد للنهائي','el4'],['لم يشارك فيه','el3'],['شارك وظهرت درجته','gr']]},
+el3:{q:'هل عدم مشاركته بعذر مشروع أقرّه مجلس الكلية أو المعهد؟',o:[['نعم','el5'],['لا','el6']]},
+el4:L(OK,'يُسمح له بالتسجيل للنهائي، ويسجل كذلك لدروس الفصل، وللمواد المطالب بها من فصول سابقة، وللمواد التي لم ينجح فيها سابقاً.','4.2.7، 4.2.5، 4.2.6'),
+el5:L(OK,'يشارك في المحاولات اللاحقة ويحتفظ بدرجتي التكويني ونصف الفصل.','4.2.11'),
+el6:L(FL,'المشاركة في النهائي شرط أساسي للنجاح؛ يعيد المادة دواماً وامتحاناً حتى لو استوفى الدوام والتكويني.','4.2.10'),
+d3:L(AM,'لا يُسمح له بالتسجيل للنهائي لأن تكويني أقل من 35%؛ يرسب في المادة ويعيدها دواماً وامتحاناً في فصل لاحق.','4.2.7','يحتاج قراراً من اللجنة: الأرجح أن 35% تعني 14 من 40، لكن النص لا يحدد ذلك صراحةً.'),
+att:{q:'كم محاولة امتحانية استنفد الطالب في المادة؟',h:'لكل فصل محاولتان، والثانية لمن رسب في الأولى [4.2.8].',o:[['من 1 إلى 3','t1'],['4 محاولات ورسب في الرابعة','t2']]},
+t1:L(OK,'يحق له الاستمرار: محاولتان في الفصل الواحد، وحتى 4 محاولات للمادة ضمن الحد الأعلى للفصول، ويحتفظ بدرجتي التكويني ونصف الفصل.','4.2.8، 4.2.9، 4.2.14','احتساب المادة الراسبة بالغياب أو الممنوعة بقاعدة 35% محاولةً امتحانية غير محدد في الدليل.'),
+t2:{q:'ما قناة دراسة الطالب؟',o:[['تعليم مجاني','t3'],['على نفقته (حكومي خاص صباحي، مسائي، أهلي)','t4']]},
+t3:L(AM,'الفقرة 4.2.14 تنص على ترقين القيد، وتتيح 4.2.15 محاولتين إضافيتين مقابل أجور تعادل الحكومي الخاص الصباحي للمادة.','4.2.14، 4.2.15','يحتاج قراراً من اللجنة: الدليل لا يوضح الترتيب بين الترقين والمحاولتين الإضافيتين.'),
+t4:L(AM,'الفقرة 4.2.14 تنص على ترقين القيد، وتتيح 4.2.16 محاولتين إضافيتين مقابل أجور المادة مضافاً إليها 25%.','4.2.14، 4.2.16','يحتاج قراراً من اللجنة: الدليل لا يوضح الترتيب بين الترقين والمحاولتين الإضافيتين.'),
+grm:{q:'ما المتوفر لديك؟',o:[['درجات المكونات الثلاثة','gr'],['مجموع درجة المادة فقط','gt']]},
+gt:{q:'ما مجموع درجة المادة؟',u:'من 100',m:100,k:'tot',h:'تُجبر الكسور إلى أقرب درجة صحيحة [4.3.1].',f:(v,S)=>G(S)},
+gr:{a:S=>S.form===undefined?'gr1':S.form<14?'d3':'gr2'},
+gr1:{q:'ما درجة التقييم التكويني؟',u:'من 40',m:40,k:'form',h:'في الجامعة التكنولوجية والجامعات التقنية للمواد العملية: يشمل التكويني تقرير المختبر وامتحانه بنسبة 15% منه، ويقسم النهائي مناصفة بين العملي والنظري أو بحسب القسم [4.1.4].',f:frm('gr2')},
+gr2:{q:'ما درجة امتحان نصف الفصل؟',u:'من 10',m:10,k:'mid',f:()=>'gr3'},
+gr3:{q:'ما درجة الامتحان النهائي؟',u:'من 50',m:50,k:'fin',h:'درجة المادة = تكويني 40 + نصف فصل 10 + نهائي 50 [4.1.3]. تُجبر الكسور إلى أقرب درجة صحيحة، ودرجة النجاح الصغرى 50 [4.1.5].',f:(v,S)=>G(S)},
+ch:{q:'هل هذه أول مرة يثبت فيها غش الطالب أو محاولته الغش في أي امتحان (يومي، أسبوعي، شهري، نصف الفصل، نهائي)؟',o:[['نعم','c1'],['لا، تكرر','c2']]},
+c1:L(FL,'راسب في جميع المواد المسجل عليها في ذلك الفصل، ويعيدها دواماً وامتحاناً.','4.2.12، 4.2.13'),
+c2:L(FL,'يُفصل من الكلية أو المعهد ويُرقن قيده من سجلاتها.','4.2.12'),
+def:{q:'أي فصل يريد الطالب تأجيله؟',o:[['الأول أو الثاني (فصل أو فصلان)','e1'],['الثالث أو الرابع','e2']]},
+e1:{q:'هل قُدّم الطلب قبل بدء الامتحانات النهائية بـ 30 يوماً أو أكثر؟',o:[['نعم','e3'],['لا','e5']]},
+e2:{q:'هل قُدّم الطلب قبل بدء الامتحانات النهائية بـ 30 يوماً أو أكثر؟',o:[['نعم','e4'],['لا','e5']]},
+e3:L(OK,'يُقبل بقرار مجلس الكلية أو المعهد إذا اقتنع بالأسباب المشروعة.','4.4.1','فصول التأجيل لا تُحتسب ضمن الحد الأعلى للفصول [4.1.1].'),
+e4:L(OK,'يؤجل رئيس الجامعة بناءً على توصية مجلس الكلية أو المعهد.','4.4.2','فصول التأجيل لا تُحتسب ضمن الحد الأعلى للفصول [4.1.1].'),
+e5:L(FL,'الطلب لا يستوفي مهلة 30 يوماً على الأقل قبل بدء الامتحانات النهائية.','4.4.1، 4.4.2'),
+ter:{q:'ما المطلوب في حالة الترقين؟',o:[['هل تحقق سبب للترقين؟','ta'],['العودة بعد الترقين','tb'],['فحص الحد الأعلى للفصول','tc']]},
+ta:{q:'ما الحالة التي تحققت؟',o:[['عدم التسجيل على البرنامج سنتين متتاليتين','tz1'],['استنفاد المحاولات المسموح بها','tz2'],['الرسوب في المحاولة الرابعة','tz3'],['تجاوز الحد الأعلى للفصول','tc'],['عدم التسجيل على المواد 4 فصول بلا عذر','tz4'],['تكرار الغش','tz5']]},
+tz1:L(FL,'تنتهي علاقته بالدراسة ويُرقن قيده.','4.5.1'),
+tz2:L(FL,'تنتهي علاقته بالدراسة ويُرقن قيده.','4.5.1','الإحالة في 4.5.1(ب) إلى الفقرات 13 و14 و15 خاطئة غالباً، والمقصود 14 و15 و16.'),
+tz3:L(AM,'يُرقن قيده من سجلات الكلية أو المعهد.','4.2.14، 4.5.1','يحتاج قراراً من اللجنة: الدليل لا يوضح هل تُمنح المحاولتان الإضافيتان [4.2.15، 4.2.16] قبل الترقين.'),
+tz4:L(FL,'تنتهي علاقته بالدراسة ويُرقن قيده.','3.2.7'),
+tz5:L(FL,'يُفصل ويُرقن قيده من السجلات.','4.2.12'),
+tb:{q:'ما قناة دراسة الطالب المرقن قيده؟',o:[['تعليم مجاني','tb1'],['على نفقته الخاصة','tb2']]},
+tb1:L(OK,'يعود للسنة الدراسية اللاحقة، ويسجل على ما لا يزيد على 3 أضعاف الفصول المطلوبة لإنجاز المستويات المتبقية، مقابل أجور تعادل الحكومي الخاص الصباحي لتلك السنة عن كل فصل يسجل فيه.','4.5.2','الدليل لا يتناول حالة المفصول بسبب تكرار الغش.'),
+tb2:L(OK,'يعود للسنة الدراسية اللاحقة بالشرط نفسه (3 أضعاف الفصول المتبقية)، مقابل الأجور المقررة لتلك السنة لكل فصل مضافاً إليها 25%.','4.5.3','الدليل لا يتناول حالة المفصول بسبب تكرار الغش.'),
+tc:{q:'ما البرنامج الدراسي؟ (الحد الأعلى = 3 أضعاف المستويات)',o:[['دبلوم، مستويان، 120 وحدة (6 فصول)','tc1',{mx:6}],['بكالوريوس 4 مستويات، 240 وحدة (12 فصلاً)','tc1',{mx:12}],['بكالوريوس 5 مستويات، 300 وحدة (15 فصلاً)','tc1',{mx:15}],['بكالوريوس 6 مستويات، 360 وحدة (18 فصلاً)','tc1',{mx:18}]]},
+tc1:{q:'كم فصلاً استهلك الطالب؟ (دون فصول التأجيل)',u:'فصل',m:30,k:'sem',f:(v,S)=>v>S.mx?'tcx':v===S.mx?'tce':'tcy'},
+tcx:L(FL,'تجاوز الحد الأعلى للفصول: تنتهي علاقته بالدراسة ويُرقن قيده.','4.1.1، 4.5.1'),
+tce:L(AM,'بلغ الحد الأعلى للفصول؛ لا فصل إضافي، وإن لم يستوفِ التخرج فالترقين.','4.1.1، 4.5.1','يحتاج قراراً من اللجنة: الدليل يذكر «لا يتجاوز» والعبارة «وعدم الرسوب» في 4.1.1 غير واضحة.'),
+tcy:L(OK,'لم يتجاوز الحد الأعلى للفصول؛ يستمر بالدراسة.','4.1.1','فصول التأجيل لا تُحتسب ضمن الحد.'),
+gp:{q:'ما المطلوب؟',o:[['حساب معدل الفصل GPA','gpa'],['حساب معدل التخرج CGPA','cgpa'],['شروط التخرج والوثائق','gd'],['تقدير التخرج بحسب المعدل','gq']]},
+gpa:{c:'gpa'},cgpa:{c:'cgpa'},
+gd:L(IN,'شروط التخرج: إنجاز 60 وحدة لكل مستوى (120 للدبلوم، 240 أو 300 أو 360 للبكالوريوس)، واستيفاء التدريب الصيفي للتخصصات المشمولة. يملأ الطالب استمارة التخرج ويقدمها للقسم لتأييد إكمال المتطلبات، ويُنظّم ملحق الشهادة بالنموذج الوزاري وتُعدّ له سيرة دراسية تُحدَّث فصلياً.','2.3.1، 2.3.2، 5.3، 5.7، 5.8','التدريب الصيفي «للتخصصات المشمولة» غير محدد في الدليل.'),
+gq:L(AM,'الدليل لا يحدد تقدير التخرج (امتياز، جيد جداً...) بحسب المعدل، وجدول التقديرات للمادة فقط.','4.3.2','يحتاج قراراً من اللجنة: لا يجوز اختراع تقدير للمعدل.'),
+tr:{q:'ما الحالة؟',o:[['طالب راسب بنظام سابق والفوج اللاحق بنظام الوحدات','tr1'],['انتقال أو استضافة بين الجامعات','tr2'],['استيفاء مادة في قسم علمي آخر','tr3'],['لجنة القسم العلمي','tr4'],['نطاق تطبيق الضوابط وما لم يرد فيه نص','tr5']]},
+tr1:{q:'في أي مرحلة الطالب؟',o:[['المرحلة الأولى','u1'],['الثانية أو الثالثة','u2'],['الرابعة فصاعداً','u3']]},
+u1:L(OK,'يطالب بجميع المواد المطلوبة مع أقرانه الدارسين بنظام الوحدات.','5.9'),
+u2:L(WN,'تخيّر الجامعة بين فتح صف لإكمال متطلبات التخرج بالنظام السابق (إن توفرت المستلزمات)، أو إجراء مقاصة علمية لما اجتازه ومنحه شهادة بنظام الوحدات. المقاصة بحسب مخرجات التعلم لا بأسماء المواد.','5.9'),
+u3:L(OK,'تلتزم الكلية بفتح صف دراسي لإكمال متطلبات التخرج بالنظام السابق.','5.9'),
+tr2:L(IN,'يُرجع إلى دليل إجراءات شؤون الطلبة وضوابط القبول، مع إجراء المقاصة العلمية بمخرجات التعلم لا بتسمية المواد.','5.13'),
+tr3:L(IN,'يجوز استيفاء مواد لها مخرجات التعلم والرمز نفسه في قسم علمي آخر إن استطاعت الجامعة ذلك.','5.4'),
+tr4:L(IN,'تشكل في كل قسم علمي لجنة من 5 أعضاء هيئة تدريسية على الأقل (2 منهم بشهادة الدكتوراه) إضافة إلى موظفين إداريين. مهامها: متابعة تسجيل الطالب على البرنامج والمواد ورقياً وإلكترونياً، وتسلّم التقارير المطلوبة من التدريسيين، وتسلّم جداول الملاحق ورفعها إلى اللجنة العلمية فمجلس الكلية فالوزارة. وتحدّث اللجان الامتحانية السيرة الدراسية فصلياً.','5.11، 5.7'),
+tr5:L(IN,'تنطبق الضوابط على الدراسة الأولية للتخصصات الهندسية والعلوم في الجامعات الحكومية والأهلية. وما لم يرد فيه نص يُرجع فيه إلى دليل إجراءات شؤون الطلبة وضوابط القبول النافذ سنوياً.','5.12، 5.14','الدليل لا يذكر الطب أو غيره من التخصصات.')
+};
+let H=[],cur='root',S={},R=[['',''],['',''],['','']];
+const $=i=>document.getElementById(i);
+const B={ok:'القرار',wn:'تنبيه',fl:'القرار',am:'يحتاج قراراً من اللجنة',in:'معلومة'},I={ok:'✓',wn:'!',fl:'✕',am:'؟',in:'i'};
+const node=id=>{let n=typeof id==='object'?id:N[id];while(n.a){const r=n.a(S);n=typeof r==='object'?r:N[r]}return n};
+const nf=v=>String(+v.toFixed(4));
+function render(){
+const n=node(cur);
+$('tr').innerHTML=H.map((s,i)=>`<li data-i="${i}"><small>${s.q}</small><b>${s.a}</b></li>`).join('');
+const nav=H.length?'<div class="nav"><button class="opt sm" id="bk">رجوع</button><button class="opt sm" id="rs">حالة جديدة</button></div>':'';
+let h;
+if(n.L)h=`<div class="res ${n.k}"><div class="ic">${I[n.k]}</div><div><p class="b">${B[n.k]}</p><p class="t">${n.x}</p>${n.f.split(/،\s*/).map(r=>`<span class="ref">[${r}]</span>`).join('')}${n.n?`<p class="note">${n.n}</p>`:''}</div></div>${nav}`;
+else if(n.c){calc(n,nav);return}
+else if(n.k)h=`<div class="card"><h2>${n.q}</h2>${n.h?`<p class="hint">${n.h}</p>`:''}<div class="row"><input id="v" type="number" inputmode="decimal" min="0" max="${n.m}" step="any" placeholder="${n.u}" aria-label="${n.q}"><button class="go" id="ok">تأكيد</button></div><p class="err" id="er"></p>${nav}</div>`;
+else if(n.g)h=`<div class="card"><h2>${n.q}</h2><div class="grid">${n.o.map((o,i)=>`<button class="tile" data-o="${i}"><i>${String(i+1).padStart(2,'0')}</i>${o[0]}</button>`).join('')}</div></div>`;
+else h=`<div class="card"><h2>${n.q}</h2>${n.h?`<p class="hint">${n.h}</p>`:''}${n.o.map((o,i)=>`<button class="opt" data-o="${i}">${o[0]}</button>`).join('')}${nav}</div>`;
+$('cur').innerHTML=h;wire(n)}
+function wire(n){
+const bk=$('bk');if(bk)bk.onclick=()=>back(H.length-1);
+const rs=$('rs');if(rs)rs.onclick=()=>{H=[];cur='root';S={};render()};
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=n.o[+b.dataset.o];H.push({q:n.q,a:o[0],id:cur,s:{...S}});if(o[2])Object.assign(S,o[2]);cur=o[1];render();scrollTo(0,0)});
+const ok=$('ok');if(ok){const f=()=>{const x=parseFloat($('v').value);
+if(isNaN(x)||x<0||x>n.m){$('er').textContent='أدخل رقماً بين 0 و '+n.m+'.';return}
+H.push({q:n.q,a:x+' '+n.u,id:cur,s:{...S}});S[n.k]=x;cur=n.f(x,S);render()};
+ok.onclick=f;$('v').onkeydown=e=>{if(e.key==='Enter')f()};$('v').focus()}
+document.querySelectorAll('#tr li').forEach(li=>li.onclick=()=>back(+li.dataset.i))}
+function back(i){if(i<0)return;const s=H[i];cur=s.id;S={...s.s};H=H.slice(0,i);render()}
+function calc(n,nav){
+const g=n.c==='gpa';
+$('cur').innerHTML=`<div class="card"><h2>${g?'حاسبة معدل الفصل GPA':'حاسبة معدل التخرج CGPA'}</h2><p class="hint">${g?'مجموع (درجة المادة × وحداتها) ÷ وحدات الفصل [1.12].':'مجموع (درجة المادة × وحداتها) لكل المستويات ÷ مجموع وحدات البرنامج الكامل [4.6.1].'} لا تُجبر كسور المعدل [4.6.2].</p>${g?'':`<div class="f2"><label>البرنامج<select id="pg"><option value="240">بكالوريوس 4 سنوات (240)</option><option value="300">بكالوريوس 5 سنوات (300)</option><option value="360">بكالوريوس 6 سنوات (360)</option><option value="120">دبلوم (120)</option></select></label><label>مقبول في صف أعلى من الأول؟ اكتب عدد المستويات التي درسها بعد القبول [4.6.3]<input id="lv" type="number" min="1" max="6" placeholder="اتركه فارغاً إن درس البرنامج كاملاً"></label></div>`}<div id="rows"></div><div class="nav"><button class="opt sm" id="add">+ مادة</button>${g?'<button class="opt sm" id="ex">مثال الدليل</button>':''}<button class="go" id="cc">احسب</button></div><p class="err" id="er"></p><div id="out"></div>${nav}</div>`;
+const rows=()=>{$('rows').innerHTML=R.map((r,i)=>`<div class="cr"><input type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="الدرجة من 100" value="${r[0]}" data-i="${i}" data-c="0" aria-label="الدرجة"><input type="number" inputmode="decimal" min="0" step="any" placeholder="الوحدات ECTS" value="${r[1]}" data-i="${i}" data-c="1" aria-label="الوحدات"><button data-d="${i}" aria-label="حذف">✕</button></div>`).join('');
+document.querySelectorAll('.cr input').forEach(e=>e.oninput=()=>{R[+e.dataset.i][+e.dataset.c]=e.value});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{R.splice(+b.dataset.d,1);if(!R.length)R=[['','']];rows()})};
+rows();
+$('add').onclick=()=>{R.push(['','']);rows()};
+const ex=$('ex');if(ex)ex.onclick=()=>{R=[[80,5],[70,6],[90,7],[80,4],[90,8]];rows()};
+$('cc').onclick=()=>{let sum=0,U=0,er='',out='';
+for(const [m,u] of R){if(m===''&&u==='')continue;const a=parseFloat(m),b=parseFloat(u);
+if(isNaN(a)||isNaN(b)||a<0||a>100||b<=0){er='أكمل كل صف: درجة بين 0 و100، ووحدات أكبر من صفر.';break}sum+=a*b;U+=b}
+if(!er&&!U)er='أدخل مادة واحدة على الأقل.';
+let den=U,notes=[];
+if(!er&&g){if(U>30)er='مجموع وحدات الفصل يتجاوز 30 وحدة [2.2.2].';else if(U<30)notes.push(`مجموع الوحدات المدخلة ${nf(U)} وليس 30، والقسمة على الوحدات المدخلة.`)}
+if(!er&&!g){const pg=+$('pg').value,lv=$('lv').value;den=pg;
+if(lv!==''){const l=parseInt(lv);if(l<1||l>pg/60)er='عدد المستويات غير صالح لهذا البرنامج.';else den=l*60}
+if(!er&&U>den)er=`مجموع الوحدات (${nf(U)}) يتجاوز مقام المعدل (${den}).`;
+if(!er&&U<den)notes.push(`المقام ${den} وحدة وفق الدليل، ومجموع الوحدات المدخلة ${nf(U)} فقط.`)}
+$('er').textContent=er;
+if(!er)out=`<div class="res ok" style="margin-top:12px"><div class="ic">✓</div><div><p class="b">${g?'معدل الفصل GPA':'معدل التخرج CGPA'}</p><p class="big">${nf(sum/den)}%</p><p class="t">${nf(sum)} ÷ ${nf(den)}</p><span class="ref">[${g?'1.12':'4.6.1، 4.6.2'}]</span>${notes.map(x=>`<p class="note">${x}</p>`).join('')}<p class="note">الكسر غير مجبور. الدليل لا يحدد تقدير التخرج بحسب المعدل.</p></div></div>`;
+$('out').innerHTML=out};
+const bk=$('bk');if(bk)bk.onclick=()=>back(H.length-1);
+const rs=$('rs');if(rs)rs.onclick=()=>{H=[];cur='root';S={};render()};
+document.querySelectorAll('#tr li').forEach(li=>li.onclick=()=>back(+li.dataset.i))}
+render();
+</script>
+</body>
+</html>
